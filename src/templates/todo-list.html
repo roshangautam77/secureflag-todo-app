@@ -1,0 +1,65 @@
+<div class="todo-wrapper" ng-class="{'has-tasks': vm.tasks.length}">
+  <form
+    name="addForm"
+    ng-submit="vm.addTask(vm.newTask, addForm)"
+    novalidate
+    class="add-form"
+  >
+    <input
+      type="text"
+      name="title"
+      ng-model="vm.newTask.title"
+      placeholder="What needs to be done?"
+      required
+      ng-keyup="$event.keyCode === 27 && vm.resetNewTask()"
+    />
+    <input
+      type="text"
+      name="description"
+      ng-model="vm.newTask.description"
+      placeholder="Optional description"
+    />
+
+    <button type="submit" ng-disabled="addForm.$invalid" class="primary-btn">
+      Add
+    </button>
+
+    <span
+      class="validation-error"
+      ng-show="addForm.title.$touched && addForm.title.$invalid"
+    >
+      Title is required.
+    </span>
+  </form>
+
+  <div class="filters">
+    <a href="#/" ng-class="{'active': vm.currentFilter === 'all'}">All</a>
+    <a href="#/active" ng-class="{'active': vm.currentFilter === 'active'}"
+      >Active</a
+    >
+    <a
+      href="#/completed"
+      ng-class="{'active': vm.currentFilter === 'completed'}"
+      >Completed</a
+    >
+  </div>
+
+  <ul class="todo-list">
+    <li
+      ng-repeat="task in vm.filteredTasks = (vm.tasks | filter:vm.filterFn) track by task.id"
+    >
+      <sf-todo-item
+        task="task"
+        on-toggle="vm.toggleCompleted(task)"
+        on-delete="vm.deleteTask(task)"
+        on-save="vm.updateTask(task, updated)"
+        on-move-up="vm.moveUp(task)"
+        on-move-down="vm.moveDown(task)"
+      ></sf-todo-item>
+    </li>
+  </ul>
+
+  <p class="empty-state" ng-if="!vm.filteredTasks.length">
+    No tasks in this view. 👀
+  </p>
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "secureflag-todo-app",
+  "version": "1.0.0",
+  "description": "Legacy AngularJS 1.x TODO app for SecureFlag technical round",
+  "scripts": {
+    "start": "npx http-server ./src -p 4200 -c-1",
+    "test": "karma start --single-run",
+    "test:watch": "karma start"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "jasmine-core": "^5.1.2",
+    "karma-ng-html2js-preprocessor": "^1.0.0",
+    "angular": "1.8.3",
+    "angular-route": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-animate": "1.8.3",
+    "angular-sanitize": "1.8.3"
+  }
+}

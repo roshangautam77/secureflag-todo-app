@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html ng-app="sfTodoApp">
+  <head>
+    <meta charset="utf-8" />
+    <title>SecureFlag AngularJS TODO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Local styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body ng-controller="MainController as main">
+    <header class="app-header">
+      <h1>{{ ::main.appTitle }}</h1>
+      <p class="subtitle">SecureFlag TODO App : (AngularJS 1.x)</p>
+    </header>
+
+    <section class="app-shell" ng-view></section>
+
+    <!-- AngularJS 1.x from local lib folder -->
+    <script src="lib/angular.js"></script>
+    <script src="lib/angular-route.js"></script>
+    <script src="lib/angular-animate.js"></script>
+    <script src="lib/angular-sanitize.js"></script>
+
+    <!-- App scripts -->
+    <script src="app.js"></script>
+
+    <!-- Controllers -->
+    <script src="controllers/main.controller.js"></script>
+    <script src="controllers/todo.controller.js"></script>
+
+    <!-- Services -->
+    <script src="services/task-storage.service.js"></script>
+
+    <!-- Directives -->
+    <script src="directives/todo-item.directive.js"></script>
+
+    <!-- Templates are separate in /templates -->
+  </body>
+</html>

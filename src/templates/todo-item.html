@@ -1,0 +1,52 @@
+<div class="todo-item" ng-class="{'completed': task.completed}">
+  <div class="left-block" ng-if="!isEditing">
+    <input
+      type="checkbox"
+      ng-checked="task.completed"
+      ng-click="onToggle({task: task})"
+    />
+    <div class="texts">
+      <h3 class="title">{{ task.title }}</h3>
+      <p class="desc" ng-if="task.description">{{ task.description }}</p>
+    </div>
+  </div>
+
+  <form class="left-block" ng-if="isEditing" ng-submit="saveEdit()" novalidate>
+    <input
+      class="edit-title"
+      type="text"
+      ng-model="editModel.title"
+      required
+      ng-keyup="$event.keyCode === 27 && cancelEdit()"
+    />
+    <input
+      type="text"
+      ng-model="editModel.description"
+      placeholder="Description"
+      ng-keyup="$event.keyCode === 27 && cancelEdit()"
+    />
+    <button type="submit" class="small-btn" ng-disabled="!editModel.title">
+      Save
+    </button>
+    <button type="button" class="small-btn secondary" ng-click="cancelEdit()">
+      Cancel
+    </button>
+  </form>
+
+  <div class="actions" ng-if="!isEditing">
+    <button type="button" class="icon-btn" ng-click="startEdit()">✏️</button>
+    <button type="button" class="icon-btn" ng-click="onDelete({task: task})">
+      🗑️
+    </button>
+    <button type="button" class="icon-btn" ng-click="onMoveUp({task: task})">
+      ⬆️
+    </button>
+    <button type="button" class="icon-btn" ng-click="onMoveDown({task: task})">
+      ⬇️
+    </button>
+  </div>
+</div>
+
+<script>
+  // this script tag is not executed as angular template; just to show logic is in directive scope
+</script>
